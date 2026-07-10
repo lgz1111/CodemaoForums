@@ -7,7 +7,7 @@ headers = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/86.0.4240.198 Safari/537.36',
     'Content-Type': 'application/json'
 }
-class Posts:
+class Post:
     def __init__(self,id ):
         self.id = id
         pass
@@ -36,7 +36,7 @@ data_jubao_replies = {"discussion_id": "1766788","source": "REPLY", "reason_id":
 data_jubao_earliest = {"discussion_id": "2153386","source": "COMMENT", "reason_id": "1", "description": "违法违规"}
 # response_login = requests.post(url=url_login, data=data, headers=headers)
 # if response_login.status_code == 200:# 登录成功
-if True:
+if __name__ == "__main__":
     # cookie = response_login.cookies
     # print('登录成功!')
     # my_userid = str(loads(response_login.text)["user_info"]["id"])
