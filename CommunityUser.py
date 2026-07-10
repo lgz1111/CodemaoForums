@@ -17,3 +17,4 @@ class CommunityUser(User):
         url_replies = f"https://api.codemao.cn/web/forums/posts/{postid}/replies"
         data_replies = dumps({"content": content})
         return self.session.post(url=url_replies, data=data_replies, headers=headers)
+    

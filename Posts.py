@@ -1,6 +1,7 @@
 import requests
 from json import dumps, loads
 import time
+from CommunityUser import CommunityUser
 
 headers = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/86.0.4240.198 Safari/537.36',
@@ -20,10 +21,8 @@ class Posts:
         post_created_at_date = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(post_created_at))
         return f"帖子id: {self.id} 帖子标题: {post_title} 发布时间戳:{post_created_at} 发布时间: {post_created_at_date}\n {post_content}\n\n"
 
-    def jubao(self,user,reason_id="1",description="违法违规"):
-        self.url_jubao_post = "https://api.codemao.cn/web/reports/posts"
-        self.data_jubao_post = {"post_id": self.id,"reason_id": reason_id,"description":description}
-        response_jubao_post = requests.post(url=self.url_jubao_post, data=dumps(self.data_jubao_post), headers=headers)
+    def jubao(self,user:CommunityUser,reason_id="1",description="违法违规"):
+        response_jubao_post:requests.Response = user.jubao_work(self.id, reason_id=reason_id, description=description)
         if response_jubao_post.status_code == 200:
             return f"举报成功! 帖子id: {self.id} 举报人id: {user}"
         else:
