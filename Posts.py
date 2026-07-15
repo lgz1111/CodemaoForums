@@ -39,11 +39,6 @@ def test1(headers):
     url_get_pade = "https://api.codemao.cn/web/forums/boards/simples/all"
     response_getpade = requests .get(url=url_get_pade, headers=headers)
     pade_id_list = []
-
-    # for fenqu in loads(response_getpade . text)["items"]:
-    #     pade_id_list.append(fenqu["id"])
-    #     # print("开始清理分区 ", fenqu["name"] , " 分区id: ", fenqu["id"])
-    #     print(f"\"{fenqu["name"]}\": \"{fenqu['id']}\",")
     {
         "奇咔Qikka": "31",
         "KN创作": "30",
