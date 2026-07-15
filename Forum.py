@@ -23,13 +23,11 @@ class Forum:
 
     def search_posts(self,keyword,page=1,limit=30):
         """
-## URL 参数
-
-|  key  |        value         |  type  |        |
-| :---: | :------------------: | :----: | :----: |
-| title |       帖子标题       | string | `必须` |
-| page  |         页码         |  int   | `可选` |
-| limit | 每一页的数量`[5,30]` |  int   | `可选` |"""
+        在论坛搜索帖子
+            keyword (str): 帖子标题，必填参数。
+            page (int, 可选): 页码，默认为 1。
+            limit (int, 可选): 每页的数量，范围为 [5, 30]，默认为 30。
+        """
         url_search_posts = "https://api.codemao.cn/web/forums/posts/search?title={}&page={}&limit={}".format(keyword,page,limit)
         response_search_posts = requests.get(url=url_search_posts, headers=headers)
         # print(response_search_posts.text)
