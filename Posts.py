@@ -28,13 +28,7 @@ class Post:
             return f"举报成功! 帖子id: {self.id} 举报人id: {user}"
         else:
             return f"举报失败! 帖子id: {self.id} 举报人id: {user} 错误码: {response_jubao_post.status_code}"
-url_jubao_posts = "https://api.codemao.cn/web/reports/posts"
-url_jubao_replies = "https://api.codemao.cn/web/reports/posts/discussions"
-data_jubao_post = {"post_id": "1398459","reason_id": "1","description": "违法违规"}
-data_jubao_replies = {"discussion_id": "1766788","source": "REPLY", "reason_id": "1", "description": "违法违规"}
-data_jubao_earliest = {"discussion_id": "2153386","source": "COMMENT", "reason_id": "1", "description": "违法违规"}
-# response_login = requests.post(url=url_login, data=data, headers=headers)
-# if response_login.status_code == 200:# 登录成功
+
 def test1(headers):
     url_get_pade = "https://api.codemao.cn/web/forums/boards/simples/all"
     response_getpade = requests .get(url=url_get_pade, headers=headers)
