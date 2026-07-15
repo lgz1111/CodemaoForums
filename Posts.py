@@ -2,7 +2,7 @@ import requests
 from json import dumps, loads
 import time
 from CommunityUser import CommunityUser
-from Forum import Forum
+# from Forum import Forum
 
 headers = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/86.0.4240.198 Safari/537.36',
@@ -63,13 +63,13 @@ def test1(headers):
         post_created_at_date = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(post_created_at))
         print(f"帖子id: {post_id} 帖子标题: {post_title}  帖子作者id: {post_userid} 发布时间戳:{post_created_at} 发布时间: {post_created_at_date}\n帖子内容:\n {post_content}\n\n")
         input("按回车键继续...\n")
-def test2(headers):
-    forum = Forum()
-    for page in range(1, 100):
-        posts = forum.search_posts(keyword="退",page=1,limit=30)
-        # for post in posts:
-        #     print(post.getcontent(),"\n")
-        #     input("按回车键继续...\n")
+# def test2(headers):
+#     forum = Forum()
+#     for page in range(1, 100):
+#         posts = forum.search_posts(keyword="退",page=1,limit=30)
+#         # for post in posts:
+#         #     print(post.getcontent(),"\n")
+#         #     input("按回车键继续...\n")
 def test3():
     post = Post(1615284)
 
