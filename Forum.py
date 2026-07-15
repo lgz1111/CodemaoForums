@@ -12,7 +12,7 @@ from json import loads
 class Forum:
     def __init__(self):
         pass
-    def get_posts(self,page:str|int=1,limit:str|int=30)->list[Post]:
+    def get_posts_ask_help(self,page:str|int=1,limit:str|int=30)->list[Post]:
         """
         查看求助帖
         ARGS:
